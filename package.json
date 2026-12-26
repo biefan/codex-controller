@@ -1,0 +1,17 @@
+{
+  "name": "codex-controller",
+  "version": "2.3.0",
+  "description": "Zero-dependency MCP server & Antigravity plugin for controlling local OpenAI Codex CLI (0.180+) with full subagent penetration.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "codex-controller-mcp": "./scripts/codex-mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node --no-warnings ./scripts/codex-mcp-server.mjs",
+    "test": "node --no-warnings ./scripts/test-mcp.mjs"
+  }
+}

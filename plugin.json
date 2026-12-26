@@ -1,0 +1,13 @@
+{
+  "name": "codex-controller",
+  "displayName": "Codex Controller",
+  "version": "2.3.0",
+  "homepage": "https://github.com/biefan/codex-controller",
+  "repository": "https://github.com/biefan/codex-controller",
+  "description": "Native MCP server plugin for controlling local OpenAI Codex CLI (0.180+): coding tasks, full subagent penetration (subagent model/effort/roles/tree inspection), multi-turn resume/fork, JSONL code review, parallel background workers with batch wait, local session search & thread reading, queueing, and clean interactive tmux TUI control.",
+  "suggestedPrompts": [
+    "Let Codex implement this feature in parallel background worktrees and wait for all workers",
+    "Ask Codex to run a focused adversarial code review on my uncommitted changes",
+    "Find my recent Codex sessions in this repo and resume the latest one"
+  ]
+}

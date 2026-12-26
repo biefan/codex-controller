@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "codex": {
+      "command": "node",
+      "args": [
+        "--no-warnings",
+        "/ABSOLUTE/PATH/TO/codex-controller/scripts/codex-mcp-server.mjs"
+      ]
+    }
+  }
+}
