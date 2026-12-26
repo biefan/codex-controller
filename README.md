@@ -24,9 +24,12 @@
 - **分层输出 + 完整落盘**：`compact` / `standard` / `full` 三档返回粒度，完整 `final_message` 始终持久化到磁盘 `output_file`（支持 `output_path` 直接输出长篇审计报告，不撑爆主上下文）。
 - **自动 Git Diff & Worktree 隔离**：写任务自动记录执行前后的 `git_summary`（仅列出本次新增/变更文件，不被原本脏工作区干扰）；`worktree: true` 自动识别新建的 Git Worktree 路径并精准限定 diff 范围。
 
-### 3. Codex CLI `0.180+` 原生适配
+### 3. Codex CLI `0.180+` 原生适配 & 灵活权限控制
 - 原生对齐 `--effort`（完整支持 `low` / `medium` / `high` / `xhigh` / `max` / `ultra` / `persistent`）、`--service-tier`、`--verbosity`、`--reasoning-summary`、`--web-search`、`--approvals-reviewer`、`--subagents/--no-subagents`、`--read-memories`、`--output-schema`、`--trust`、`-p/--profile`。
-- 尊重用户 `~/.codex/config.toml` 默认配置（未显式传 `sandbox` / `model` / `service_tier` 时不乱覆盖）。
+- **支持无沙盒 / 跳过审批执行（三种方式）**：
+  - **继承默认**：不传 `sandbox` / `bypass_sandbox` 时，完全尊重用户 `~/.codex/config.toml` 中的 `sandbox_mode` 与 `approval_policy`（例如已配置 `sandbox_mode = "danger-full-access"`、`approval_policy = "never"` 时默认即不走沙盒，子代理同样继承）。
+  - **显式绕过**：传 `bypass_sandbox: true`，直接透传 `--dangerously-bypass-approvals-and-sandbox`（`codex_run` / `codex_resume` / `codex_fork` / `codex_review` / `codex_interactive_start` 均支持）。
+  - **按次/按角色指定**：传 `sandbox: "read-only" | "workspace-write" | "danger-full-access"`（`subagent_roles.<role>.sandbox` 同样支持独立设置）。
 - `codex_health` 自动解析 `[agents]`、`[features.multi_agent_v2]` 生效配置，并从 `~/.codex/models_cache.json` 列出本地可用模型及各自支持的推理等级。
 - 修复 `codex_review` 同时传 `mode`（`uncommitted` / `base` / `commit`）和自定义 `prompt` 时的 CLI 参数冲突，完整输出结构化 JSONL 结果。
 
